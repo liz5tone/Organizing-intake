@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home Organizing Intake</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, encouraging, light — a friend who loves a tidy drawer
+   IDEA: a neat grid where everything has its place
+   PICTURE: bento grid of rounded tiles in orange, yellow and lime, each holding a simple home object
+   COLOUR and TYPE: orange, sunny yellow, lime on warm white; Plus Jakarta Sans throughout
+   LAYOUT: airy hero band, then one calm column, open questions with no boxes */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#131410);--ink:light-dark(#211f18,#f5f2e6);--mu:light-dark(#6f6a58,#aaa58f);--field:light-dark(#f4f0e2,#24251d);--soft:light-dark(#fbf8ee,#1c1d17);--or:#ff8a1f;--ye:#ffcf3a;--li:#a6d83a;--ord:light-dark(#ad4c00,#ffa857);--hero:light-dark(#fff4c9,#1f210f);--tile:light-dark(#ffffff,#2c2d23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,54px)}h2{font-size:clamp(28px,4vw,38px);margin:18px 0 8px}h3{font-size:20px;letter-spacing:-.015em;font-weight:700}
+.top{display:flex;align-items:center;gap:10px;padding:16px max(5vw,16px);font-weight:700;font-size:16px;background:var(--bg)}
+.dots{display:flex;gap:4px}.dots i{width:10px;height:10px;border-radius:50%;display:block}
+.hero{background:radial-gradient(70% 90% at 90% 10%,color-mix(in srgb,var(--li) 38%,transparent),transparent 70%),radial-gradient(60% 80% at 0% 100%,color-mix(in srgb,var(--or) 26%,transparent),transparent 70%),var(--hero)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;max-width:1100px;margin:0 auto;padding:clamp(32px,5vw,80px) max(5vw,16px)}
+.hero p{font-size:18px;max-width:32em;margin:16px 0 26px;color:var(--mu)}
+.pic svg{width:100%;height:auto;display:block;max-height:420px;filter:drop-shadow(0 24px 30px rgb(120 80 0 / .12))}
+.tl{animation:pop .6s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i)*70ms);transform-box:fill-box;transform-origin:50% 50%}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+@media(prefers-reduced-motion:reduce){.tl{animation:none}}
+.wrap{max-width:640px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 56px}
+.lede{color:var(--mu);margin:0 0 32px;font-size:18px}
+.small{font-size:14px;color:var(--mu);margin:14px 0 0}
+.cover{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.cover li{display:flex;gap:10px;align-items:center;background:var(--field);border-radius:999px;padding:10px 18px 10px 12px;font-weight:600;font-size:16px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--c)}
+.q{margin:0 0 34px;padding:0;border:0}
+.q legend{float:left;width:100%;font-weight:700;font-size:18px;letter-spacing:-.01em;line-height:1.35;padding:0;margin-bottom:12px}
+.q>*:not(legend){clear:both}
+.req{color:var(--ord)}
+.hint{margin:-4px 0 12px;color:var(--mu);font-size:15px;line-height:1.5}
+.hint em{font-style:normal;color:var(--ink);background:color-mix(in srgb,var(--ye) 30%,transparent);border-radius:6px;padding:1px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:14px 16px;border:2px solid transparent;border-radius:16px;background:var(--field);color:var(--ink);resize:vertical;transition:border-color .15s,background .15s}
+input[type=text]::placeholder,textarea::placeholder{color:var(--mu)}
+input[type=text]:focus,textarea:focus{outline:0;border-color:var(--or);background:var(--bg);box-shadow:0 0 0 4px color-mix(in srgb,var(--or) 18%,transparent)}
+.sub{margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:block}.chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
+.chip span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;background:var(--field);font-weight:600;font-size:16px;transition:background .15s,transform .15s}
+.chip:hover span{transform:translateY(-1px)}
+.chip input:checked+span{background:var(--c,var(--li));color:#1f1d10}
+.chip input:checked+span::before{content:"✓";margin-right:7px;font-weight:800}
+.chip input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.scale .chip span{padding:10px 0;font-size:18px;border-radius:16px;min-height:52px}.scale .chip input:checked+span::before{content:none}
+.ends{display:flex;justify-content:space-between;color:var(--mu);font-size:14px;margin-top:8px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;min-height:50px;padding:12px 28px;border-radius:999px;border:0;cursor:pointer;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.go{background:var(--or);color:#241300;box-shadow:0 10px 24px -10px color-mix(in srgb,var(--or) 90%,transparent)}.go:hover{transform:translateY(-1px)}.go:active{transform:translateY(1px)}
+.go::after{content:" →"}
+.ghost{background:var(--field)}
+.link{background:none;padding:8px 4px;min-height:44px;color:var(--ord);font-weight:700;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.prog{display:flex;align-items:center;gap:14px}
+.prog .segs{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.seg{height:6px;border-radius:3px;background:var(--field)}.seg.done,.seg.cur{background:var(--c)}
+.step{font-size:14px;color:var(--mu);margin:0;font-weight:700;white-space:nowrap}
+.err{color:var(--ord);font-weight:700}
+.card{background:var(--soft);border-radius:24px;padding:22px;margin-bottom:12px}
+.card-h{display:flex;align-items:center;gap:10px;justify-content:space-between}.card-h div{display:flex;align-items:center;gap:10px}
+dl{margin:6px 0 0}dt{font-weight:600;font-size:14px;color:var(--mu);margin-top:14px}dd{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600}.skip{color:var(--mu);font-style:italic;font-weight:400!important}
+.done-pic{max-width:300px;margin:0 auto 8px}
+#txt{font-size:14px;margin-top:18px}
+.flash{min-height:1.5em;font-weight:700;color:var(--ord);margin:12px 0 0}
+footer{text-align:center;padding:0 16px 32px;font-size:14px;color:var(--mu)}footer a{color:var(--mu)}
+@media(max-width:700px){.hero-in{grid-template-columns:minmax(0,1fr)}.pic{max-width:380px}}
+</style></head><body>
+<header class="top"><span class="dots" aria-hidden="true"><i style="background:var(--or)"></i><i style="background:var(--ye)"></i><i style="background:var(--li)"></i></span>Home organizing intake</header>
+<div id="app"></div>
+<footer><a href="#review">Organizer? Review a client’s answers</a></footer>
+<script>
+{
+const S=[
+{t:'About you',s:'You',d:'Just the basics, so I know who I’m helping.',qs:[
+ {k:'name',l:'Your name',type:'text',req:1},
+ {k:'contact',l:'Best phone or email to reach you',type:'text'},
+ {k:'spaces',l:'Which spaces need some love?',type:'multi',opts:['Kitchen','Pantry','Closet','Bedroom','Bathroom','Living room','Kids’ room','Garage','Home office','Paperwork'],other:1}]},
+{t:'The space',s:'Space',d:'Tell me what it’s like to live with it right now.',qs:[
+ {k:'first',l:'Which space should we start with?',type:'text',hint:'Small is great: one drawer, closet or counter gives a quick win.'},
+ {k:'frustrate',l:'What isn’t working right now? What frustrates you most?',type:'long',hint:'For example: <em>“I can never find matching lids,”</em> <em>“the counter is covered again by dinner,”</em> or <em>“I keep buying things I already own.”</em>'},
+ {k:'who',l:'Who uses this space, and what for, day to day?',type:'long'},
+ {k:'others',l:'Is anything in there not yours to decide on?',type:'one',opts:['No, it’s all mine','Yes, some of it'],more:'Whose things? A partner, child, roommate…'}]},
+{t:'Your goals',s:'Goals',d:'Picture the finished space.',qs:[
+ {k:'feel',l:'When we’re done, how do you want it to feel?',type:'multi',opts:['Calm','Easy to find things','Easy to clean','Beautiful','Kid-friendly','Room to breathe'],other:1},
+ {k:'worth',l:'What would make this feel worth it to you?',type:'long'},
+ {k:'deadline',l:'Is a deadline or event driving this?',type:'one',opts:['No rush','Yes, there is'],more:'What and when? A move, guests, a new baby, a new season…'}]},
+{t:'Habits and routines',s:'Habits',d:'No judgment here. This helps me design systems that last.',qs:[
+ {k:'piles',l:'Where do things tend to pile up?',type:'long'},
+ {k:'tried',l:'Have you tried organizing before? What worked, and what didn’t last?',type:'long'},
+ {k:'style',l:'Do you like things out where you can see them, or put away?',type:'one',opts:['Out where I can see them','Behind closed doors','A mix of both']}]},
+{t:'Letting go',s:'Let go',d:'You make every keep-or-go decision. I’m just here to guide.',qs:[
+ {k:'ease',l:'How easy is it for you to let things go?',type:'scale',lo:'Easy',hi:'Very hard'},
+ {k:'sentimental',l:'Any sentimental, inherited or off-limits items I should know about?',type:'long'},
+ {k:'donate',l:'What should happen to the things you let go of?',type:'multi',opts:['Donate','Sell','Give to friends or family','Not sure yet'],other:1}]},
+{t:'Planning our sessions',s:'Plan',d:'Last bit! This helps me plan the day around you.',qs:[
+ {k:'time',l:'How long can you comfortably work per session?',type:'one',opts:['1–2 hours','2–3 hours','3–4 hours','Not sure']},
+ {k:'budget',l:'What’s your budget for bins, shelves or other supplies?',type:'one',opts:['Use what I have','Under $50','$50–150','$150–300','$300+']},
+ {k:'photos',l:'Are before and after photos OK?',type:'one',opts:['Yes, and you can share them','Yes, just for us','No photos, please']},
+ {k:'needs',l:'Any health, mobility, pet or access needs I should plan around?',type:'long'}]}
+];
+const COL=['var(--or)','var(--ye)','var(--li)'],HEX=['#ff8a1f','#ffcf3a','#a6d83a'],SOFT=['#ffe0b8','#fff1b8','#e1f4ae'];
+const KEY='tidy-intake-v1';
+let ans={};try{ans=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){ans={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ans))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s))));
+const ALLQ=S.flatMap(s=>s.qs);
+const app=document.getElementById('app');
+let step=-1;
+
+function art(){
+ const W='#fffdf7',T='var(--tile)',D='#1f1d10';
+ const t=[
+  [0,0,170,130,HEX[0],`<path d="M74 38a11 11 0 1 1 11 11v8l50 30H35l50-30" fill="none" stroke="${W}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`],
+  [186,0,174,60,HEX[1],[40,87,134].map(x=>`<circle cx="${x}" cy="30" r="16" fill="${W}" opacity=".9"/><circle cx="${x}" cy="30" r="7" fill="${HEX[0]}" opacity=".75"/>`).join('')],
+  [186,76,82,54,HEX[2],`<path d="M27 28l9 9 19-19" fill="none" stroke="${D}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`],
+  [278,76,82,54,T,`<rect x="16" y="15" width="50" height="24" rx="8" fill="${HEX[1]}"/><circle cx="27" cy="27" r="4" fill="${W}"/>`],
+  [0,146,82,154,HEX[1],[34,60,86,112].map((y,i)=>`<rect x="14" y="${y}" width="54" height="20" rx="7" fill="${i%2?SOFT[0]:W}"/>`).join('')],
+  [98,146,170,70,HEX[2],[30,52,74,96].map((x,i)=>`<rect x="${x}" y="13" width="16" height="44" rx="5" fill="${i%2?SOFT[1]:W}"/>`).join('')+`<rect x="118" y="13" width="16" height="44" rx="5" fill="${W}" opacity=".6" transform="rotate(14 126 57)"/>`],
+  [98,232,170,68,T,HEX.map((c,i)=>`<circle cx="${38+i*30}" cy="34" r="10" fill="${c}"/>`).join('')+`<rect x="118" y="28" width="30" height="12" rx="6" fill="var(--field)"/>`],
+  [284,146,76,154,HEX[0],`<path d="M38 100V58" stroke="${W}" stroke-width="4" stroke-linecap="round"/><ellipse cx="28" cy="70" rx="10" ry="22" fill="${HEX[2]}" transform="rotate(-28 28 70)"/><ellipse cx="48" cy="64" rx="10" ry="22" fill="#d4f07a" transform="rotate(28 48 64)"/><rect x="18" y="98" width="40" height="36" rx="9" fill="${W}"/>`]
+ ];
+ return `<svg viewBox="0 0 360 300" role="img" aria-label="A neat grid of bright tiles holding a hanger, jars, folded towels, books and a plant">${t.map((a,i)=>`<g transform="translate(${a[0]} ${a[1]})"><g class="tl" style="--i:${i}"><rect width="${a[2]}" height="${a[3]}" rx="22" fill="${a[4]}"/>${a[5]}</g></g>`).join('')}</svg>`}
+
+function welcome(){
+ const has=Object.keys(ans).length>0;
+ return `<section class="hero"><div class="hero-in"><div><h1>Let’s make your space feel good again</h1>
+ <p>A few friendly questions before we start. It takes about 5 to 8 minutes, there are no wrong answers, and you can skip anything.</p>
+ <button class="go" data-go="0">${has?'Pick up where I left off':'Let’s start'}</button>${has?' <button class="link" data-act="restart">Start fresh</button>':''}
+ <p class="small">Your answers stay on this device until you send them.</p></div>
+ <div class="pic">${art()}</div></div></section>
+ <div class="wrap"><h3>What we’ll cover</h3><ul class="cover">${S.map((s,i)=>`<li><span class="dot" style="--c:${COL[i%3]}"></span>${esc(s.t)}</li>`).join('')}</ul></div>`}
+
+function field(q,i){
+ const v=ans[q.k];let h=`<fieldset class="q" style="--c:${COL[i%3]}"><legend>${esc(q.l)}${q.req?'&nbsp;<span class="req" aria-label="required">*</span>':''}</legend>`;
+ if(q.hint)h+=`<p class="hint">${q.hint}</p>`;
+ if(q.type==='text')h+=`<input type="text" id="f-${q.k}" data-k="${q.k}" value="${esc(v)}"${q.k==='name'?' autocomplete="name"':''}>`;
+ if(q.type==='long')h+=`<textarea rows="3" id="f-${q.k}" data-k="${q.k}">${esc(v)}</textarea>`;
+ if(q.type==='multi'||q.type==='one'){const t=q.type==='multi'?'checkbox':'radio';
+  h+='<div class="chips">'+q.opts.map(o=>{const on=t==='checkbox'?Array.isArray(v)&&v.includes(o):v===o;
+   return `<label class="chip"><input type="${t}" name="${q.k}" data-k="${q.k}" value="${esc(o)}"${on?' checked':''}><span>${esc(o)}</span></label>`}).join('')+'</div>'}
+ if(q.type==='scale'){h+='<div class="scale">'+[1,2,3,4,5].map(n=>`<label class="chip" style="--c:${['var(--li)','#c8e04a','var(--ye)','#ffad2e','var(--or)'][n-1]}"><input type="radio" name="${q.k}" data-k="${q.k}" value="${n}"${Number(v)===n?' checked':''} aria-label="${n} of 5"><span>${n}</span></label>`).join('')+`</div><div class="ends"><span>${esc(q.lo)}</span><span>${esc(q.hi)}</span></div>`}
+ if(q.other)h+=`<input type="text" class="sub" data-k="${q.k}_other" placeholder="Something else? Type it here" aria-label="Something else" value="${esc(ans[q.k+'_other'])}">`;
+ if(q.more)h+=`<textarea rows="2" class="sub" data-k="${q.k}_more" data-more="${q.k}" placeholder="${esc(q.more)}" aria-label="${esc(q.more)}"${v&&v!==q.opts[0]?'':' hidden'}>${esc(ans[q.k+'_more'])}</textarea>`;
+ return h+'</fieldset>'}
+
+function progress(i){return `<div class="prog"><div class="segs" aria-hidden="true">${S.map((s,j)=>`<span class="seg${j<i?' done':''}${j===i?' cur':''}" style="--c:${COL[j%3]}"></span>`).join('')}</div><p class="step">Step ${i+1} of ${S.length}</p></div>`}
+
+function section(i){const s=S[i];
+ return `<main class="wrap">${progress(i)}<h2 tabindex="-1">${esc(s.t)}</h2><p class="lede">${esc(s.d)}</p>
+ <form id="f" novalidate>${s.qs.map((q,j)=>field(q,i+j)).join('')}
+ <p class="err" id="err" hidden>Please add your name so I know who this is from.</p>
+ <div class="nav"><button type="button" class="ghost" data-go="${i-1}">Back</button><button type="submit" class="go">${i===S.length-1?'Review my answers':'Next'}</button></div></form></main>`}
+
+function show(q,a){let v=a[q.k],out='';
+ if(Array.isArray(v))out=v.join(', ');else if(q.type==='scale'&&v)out=`${v} of 5 (1 = ${q.lo}, 5 = ${q.hi})`;else out=v==null?'':String(v);
+ const o=a[q.k+'_other'];if(o)out=out?out+', '+o:String(o);
+ const m=a[q.k+'_more'];if(q.more&&m&&v&&v!==q.opts[0])out+=(out?' — ':'')+m;
+ return out.trim()}
+const rows=a=>S.map(s=>({t:s.t,items:s.qs.map(q=>({q:q.l,a:show(q,a)}))}));
+
+function reviewMine(){
+ return `<main class="wrap"><h2 tabindex="-1">Take a quick look</h2><p class="lede">Anything you want to change? Tap Edit on any section.</p>
+ ${rows(ans).map((s,i)=>`<section class="card"><div class="card-h"><div><span class="dot" style="--c:${COL[i%3]}"></span><h3>${esc(s.t)}</h3></div><button class="link" data-go="${i}">Edit</button></div><dl>${s.items.map(it=>`<dt>${esc(it.q)}</dt><dd${it.a?'':' class="skip"'}>${it.a?esc(it.a):'Skipped'}</dd>`).join('')}</dl></section>`).join('')}
+ <div class="nav"><button class="ghost" data-go="${S.length-1}">Back</button><button class="go" data-go="${S.length+1}">Finish</button></div></main>`}
+
+function text(){let t='HOME ORGANIZING INTAKE\n'+(ans.name||'')+' · '+new Date().toLocaleDateString()+'\n';
+ rows(ans).forEach(s=>{t+='\n'+s.t.toUpperCase()+'\n';s.items.forEach(it=>{t+='• '+it.q+'\n  '+(it.a||'—')+'\n'})});
+ return t+'\n(Code for my organizer’s app, please keep it)\nTIDY1:'+enc({v:1,d:new Date().toISOString(),a:ans})+':END'}
+
+function done(){const n=(ans.name||'').trim().split(/\s+/)[0];
+ return `<main class="wrap" style="text-align:center"><div class="done-pic">${art()}</div><h2 tabindex="-1">All set${n?', '+esc(n):''}! Thank you.</h2>
+ <p class="lede">One last step: copy your answers and paste them into a text or email to me.</p>
+ <button class="go" data-act="copy">Copy my answers</button><p class="flash" id="flash" role="status"></p>
+ <textarea id="txt" rows="8" readonly aria-label="Your answers">${esc(text())}</textarea>
+ <div class="nav" style="justify-content:center"><button class="link" data-go="${S.length}">Back to my answers</button><button class="link" data-act="restart">Start a new form</button></div></main>`}
+
+function organizer(){
+ return `<main class="wrap"><h2 tabindex="-1">Review a client’s answers</h2><p class="lede">Paste the whole message your client sent you, including the code at the end.</p>
+ <textarea id="paste" rows="6" placeholder="Paste the message here" aria-label="Client message"></textarea>
+ <div class="nav"><a href="#" class="link" style="align-self:center">Back to the client form</a><button class="go" data-act="read">Show answers</button></div><div id="out"></div></main>`}
+
+function readPaste(){const out=document.getElementById('out'),t=document.getElementById('paste').value;out.textContent='';
+ const m=t.match(/TIDY1:([\s\S]*?):END/);let d=null;
+ if(m){try{d=dec(m[1].replace(/[^A-Za-z0-9+/=]/g,''))}catch(e){d=null}}
+ if(!d||typeof d.a!=='object'||!d.a){const p=document.createElement('p');p.className='err';p.textContent='I couldn’t find answers in that text. Ask your client to copy the whole message again, including the last line.';out.append(p);return}
+ const h=document.createElement('h2');h.textContent=String(d.a.name||'Client');out.append(h);
+ const meta=document.createElement('p');meta.className='lede';const dt=new Date(d.d);meta.textContent='Sent '+(isNaN(dt)?'':dt.toLocaleString());out.append(meta);
+ rows(d.a).forEach((s,i)=>{const c=document.createElement('section');c.className='card';
+  const hd=document.createElement('div');hd.className='card-h';const w=document.createElement('div');const dot=document.createElement('span');dot.className='dot';dot.style.setProperty('--c',COL[i%3]);
+  const h3=document.createElement('h3');h3.textContent=s.t;w.append(dot,h3);hd.append(w);c.append(hd);
+  const dl=document.createElement('dl');s.items.forEach(it=>{const a=document.createElement('dt');a.textContent=it.q;const b=document.createElement('dd');b.textContent=it.a||'Skipped';if(!it.a)b.className='skip';dl.append(a,b)});
+  c.append(dl);out.append(c)});
+ h.scrollIntoView({behavior:'smooth',block:'start'})}
+
+function render(){
+ if(location.hash==='#review')app.innerHTML=organizer();
+ else if(step<0)app.innerHTML=welcome();
+ else if(step<S.length)app.innerHTML=section(step);
+ else if(step===S.length)app.innerHTML=reviewMine();
+ else app.innerHTML=done();
+ document.querySelector('footer').hidden=location.hash==='#review';}
+
+function go(n){step=Math.max(-1,Math.min(S.length+1,n));if(location.hash==='#review')history.replaceState(null,'',location.pathname+location.search);render();window.scrollTo(0,0);const h=app.querySelector('h2');if(h)h.focus({preventScroll:true})}
+
+function onInput(e){const el=e.target,k=el.dataset&&el.dataset.k;if(!k)return;
+ if(el.type==='checkbox')ans[k]=[...app.querySelectorAll(`input[data-k="${k}"]:checked`)].map(x=>x.value);
+ else if(el.type==='radio')ans[k]=ALLQ.find(q=>q.k===k)?.type==='scale'?Number(el.value):el.value;
+ else ans[k]=el.value;
+ const mo=app.querySelector(`[data-more="${k}"]`);if(mo){const q=ALLQ.find(q=>q.k===k);mo.hidden=!(ans[k]&&ans[k]!==q.opts[0])}
+ if(k==='name'){const er=document.getElementById('err');if(er&&el.value.trim())er.hidden=true}
+ save()}
+app.addEventListener('input',onInput);app.addEventListener('change',onInput);
+
+app.addEventListener('submit',e=>{e.preventDefault();
+ if(step===0&&!(ans.name||'').trim()){document.getElementById('err').hidden=false;document.getElementById('f-name').focus();return}
+ go(step+1)});
+
+app.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-act]');if(!b)return;
+ if(b.dataset.go!=null){go(Number(b.dataset.go));return}
+ const a=b.dataset.act;
+ if(a==='restart'){ans={};save();go(-1)}
+ if(a==='read')readPaste();
+ if(a==='copy'){const ta=document.getElementById('txt'),fl=document.getElementById('flash');
+  const fallback=()=>{ta.focus();ta.select();fl.textContent='Text selected. Use your phone’s Copy, then paste it to me.'};
+  try{navigator.clipboard.writeText(ta.value).then(()=>{fl.textContent='Copied! Now paste it into a text or email to me.'}).catch(fallback)}catch(err){fallback()}}});
+
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+render();
+}
+</script>
+</body></html>
