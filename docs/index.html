@@ -196,7 +196,7 @@ function organizer(){
 function readPaste(){const out=document.getElementById('out'),t=document.getElementById('paste').value;out.textContent='';
  const m=t.match(/TIDY1:([\s\S]*?):END/);let d=null;
  if(m){try{d=dec(m[1].replace(/[^A-Za-z0-9+/=]/g,''))}catch(e){d=null}}
- if(!d||typeof d.a!=='object'||!d.a){const p=document.createElement('p');p.className='err';p.textContent='I couldn’t find answers in that text. Ask your client to copy the whole message again, including the last line.';out.append(p);return}
+ if(!d||typeof d.a!=='object'||!d.a){const p=document.createElement('p');p.className='err';p.textContent=/JOY1:/.test(t)?'These answers came from the joy-first form, so paste it at kondo.html#review.':'I couldn’t find answers in that text. Ask your client to copy the whole message again, including the last line.';out.append(p);return}
  const h=document.createElement('h2');h.textContent=String(d.a.name||'Client');out.append(h);
  const meta=document.createElement('p');meta.className='lede';const dt=new Date(d.d);meta.textContent='Sent '+(isNaN(dt)?'':dt.toLocaleString());out.append(meta);
  rows(d.a).forEach((s,i)=>{const c=document.createElement('section');c.className='card';
