@@ -7,20 +7,19 @@
 /* VOICE: warm, encouraging, light — a friend who loves a tidy drawer
    IDEA: a neat grid where everything has its place
    PICTURE: bento grid of rounded tiles in orange, yellow and lime, each holding a simple home object
-   COLOUR and TYPE: orange, sunny yellow, lime on warm white; Plus Jakarta Sans throughout
+   COLOUR and TYPE: sunny yellow ground, greens leading, a touch of orange; Plus Jakarta Sans throughout
    LAYOUT: airy hero band, then one calm column, open questions with no boxes */
-:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#131410);--ink:light-dark(#211f18,#f5f2e6);--mu:light-dark(#6f6a58,#aaa58f);--field:light-dark(#f4f0e2,#24251d);--soft:light-dark(#fbf8ee,#1c1d17);--or:#ff8a1f;--ye:#ffcf3a;--li:#a6d83a;--ord:light-dark(#ad4c00,#ffa857);--hero:light-dark(#fff4c9,#1f210f);--tile:light-dark(#ffffff,#2c2d23)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#ffe14a;--ink:#1c1a0e;--mu:#4a4322;--field:#ffffff;--soft:rgb(255 255 255 / .62);--or:#ff8a1f;--ye:#ffcf3a;--li:#a6d83a;--gr:#2f7d1e;--ord:#2f7d1e;--hero:#ffe14a;--tile:#ffffff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.05;text-wrap:balance;margin:0}
-h1{font-size:clamp(36px,5.4vw,54px)}h2{font-size:clamp(28px,4vw,38px);margin:18px 0 8px}h3{font-size:20px;letter-spacing:-.015em;font-weight:700}
-.top{display:flex;align-items:center;gap:10px;padding:16px max(5vw,16px);font-weight:700;font-size:16px;background:var(--bg)}
+h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(28px,4vw,38px);margin:18px 0 8px}h3{font-size:20px;letter-spacing:-.015em;font-weight:700}
+.top{display:flex;align-items:center;gap:10px;padding:16px max(5vw,16px);font-weight:800;font-size:16px;background:var(--bg);border-bottom:2px solid rgb(0 0 0 / .07)}
 .dots{display:flex;gap:4px}.dots i{width:10px;height:10px;border-radius:50%;display:block}
-.hero{background:radial-gradient(70% 90% at 90% 10%,color-mix(in srgb,var(--li) 38%,transparent),transparent 70%),radial-gradient(60% 80% at 0% 100%,color-mix(in srgb,var(--or) 26%,transparent),transparent 70%),var(--hero)}
+.hero{background:radial-gradient(60% 90% at 92% 15%,rgb(166 216 58 / .55),transparent 70%),radial-gradient(45% 70% at 0% 100%,rgb(255 255 255 / .45),transparent 70%),var(--hero)}
 .hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;max-width:1100px;margin:0 auto;padding:clamp(32px,5vw,80px) max(5vw,16px)}
-.hero p{font-size:18px;max-width:32em;margin:16px 0 26px;color:var(--mu)}
-.pic svg{width:100%;height:auto;display:block;max-height:420px;filter:drop-shadow(0 24px 30px rgb(120 80 0 / .12))}
+.hero p{font-size:19px;max-width:32em;margin:18px 0 28px;color:var(--mu);font-weight:500}
+.pic svg{width:100%;height:auto;display:block;max-height:420px;filter:drop-shadow(0 24px 30px rgb(90 70 0 / .2))}
 .tl{animation:pop .6s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i)*70ms);transform-box:fill-box;transform-origin:50% 50%}
 @keyframes pop{from{transform:scale(.85);opacity:0}}
 @media(prefers-reduced-motion:reduce){.tl{animation:none}}
@@ -33,34 +32,36 @@ h1{font-size:clamp(36px,5.4vw,54px)}h2{font-size:clamp(28px,4vw,38px);margin:18p
 .q{margin:0 0 34px;padding:0;border:0}
 .q legend{float:left;width:100%;font-weight:700;font-size:18px;letter-spacing:-.01em;line-height:1.35;padding:0;margin-bottom:12px}
 .q>*:not(legend){clear:both}
-.req{color:var(--ord)}
-.hint{margin:-4px 0 12px;color:var(--mu);font-size:15px;line-height:1.5}
-.hint em{font-style:normal;color:var(--ink);background:color-mix(in srgb,var(--ye) 30%,transparent);border-radius:6px;padding:1px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.req{color:#a8321a}
+.hint{margin:-4px 0 12px;color:var(--mu);font-size:15px;line-height:1.5;font-weight:500}
+.how{display:table;margin:-4px 0 12px;font-size:14px;font-weight:800;color:#fff;background:var(--gr);border-radius:999px;padding:3px 12px}
+.hint em{font-style:normal;color:var(--ink);font-weight:600;background:rgb(255 255 255 / .7);border-radius:6px;padding:1px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:14px 16px;border:2px solid transparent;border-radius:16px;background:var(--field);color:var(--ink);resize:vertical;transition:border-color .15s,background .15s}
 input[type=text]::placeholder,textarea::placeholder{color:var(--mu)}
-input[type=text]:focus,textarea:focus{outline:0;border-color:var(--or);background:var(--bg);box-shadow:0 0 0 4px color-mix(in srgb,var(--or) 18%,transparent)}
+input[type=text]:focus,textarea:focus{outline:0;border-color:var(--gr);box-shadow:0 0 0 4px rgb(47 125 30 / .2)}
 .sub{margin-top:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{position:relative;display:block}.chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
 .chip span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;background:var(--field);font-weight:600;font-size:16px;transition:background .15s,transform .15s}
 .chip:hover span{transform:translateY(-1px)}
-.chip input:checked+span{background:var(--c,var(--li));color:#1f1d10}
+.chip input:checked+span{background:var(--gr);color:#fff}
+.scale .chip input:checked+span{background:var(--gr);color:#fff}
 .chip input:checked+span::before{content:"✓";margin-right:7px;font-weight:800}
-.chip input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
+.chip input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
 .scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.scale .chip span{padding:10px 0;font-size:18px;border-radius:16px;min-height:52px}.scale .chip input:checked+span::before{content:none}
 .ends{display:flex;justify-content:space-between;color:var(--mu);font-size:14px;margin-top:8px}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;flex-wrap:wrap}
 button{font:inherit;font-weight:700;min-height:50px;padding:12px 28px;border-radius:999px;border:0;cursor:pointer;color:var(--ink);transition:transform .15s,box-shadow .15s}
-.go{background:var(--or);color:#241300;box-shadow:0 10px 24px -10px color-mix(in srgb,var(--or) 90%,transparent)}.go:hover{transform:translateY(-1px)}.go:active{transform:translateY(1px)}
+.go{background:var(--gr);color:#fff;box-shadow:0 10px 24px -10px rgb(47 125 30 / .9)}.go:hover{transform:translateY(-1px)}.go:active{transform:translateY(1px)}
 .go::after{content:" →"}
-.ghost{background:var(--field)}
+.ghost{background:rgb(255 255 255 / .7)}
 .link{background:none;padding:8px 4px;min-height:44px;color:var(--ord);font-weight:700;text-decoration:none}
-button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .prog{display:flex;align-items:center;gap:14px}
 .prog .segs{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
-.seg{height:6px;border-radius:3px;background:var(--field)}.seg.done,.seg.cur{background:var(--c)}
+.seg{height:8px;border-radius:4px;background:rgb(255 255 255 / .6)}.seg.done{background:var(--gr)}.seg.cur{background:var(--li)}
 .step{font-size:14px;color:var(--mu);margin:0;font-weight:700;white-space:nowrap}
-.err{color:var(--ord);font-weight:700}
+.err{color:#a8321a;font-weight:800}
 .card{background:var(--soft);border-radius:24px;padding:22px;margin-bottom:12px}
 .card-h{display:flex;align-items:center;gap:10px;justify-content:space-between}.card-h div{display:flex;align-items:center;gap:10px}
 dl{margin:6px 0 0}dt{font-weight:600;font-size:14px;color:var(--mu);margin-top:14px}dd{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600}.skip{color:var(--mu);font-style:italic;font-weight:400!important}
@@ -82,7 +83,7 @@ const S=[
  {k:'spaces',l:'Which spaces need some love?',type:'multi',opts:['Kitchen','Pantry','Closet','Bedroom','Bathroom','Living room','Kids’ room','Garage','Home office','Paperwork'],other:1}]},
 {t:'The space',s:'Space',d:'Tell me what it’s like to live with it right now.',qs:[
  {k:'first',l:'Which space should we start with?',type:'text',hint:'Small is great: one drawer, closet or counter gives a quick win.'},
- {k:'frustrate',l:'What isn’t working right now? What frustrates you most?',type:'long',hint:'For example: <em>“I can never find matching lids,”</em> <em>“the counter is covered again by dinner,”</em> or <em>“I keep buying things I already own.”</em>'},
+ {k:'frustrate',l:'What isn’t working right now? What frustrates you most?',type:'long',hint:'For example: <em>“I can never find matching lids.”</em>'},
  {k:'who',l:'Who uses this space, and what for, day to day?',type:'long'},
  {k:'others',l:'Is anything in there not yours to decide on?',type:'one',opts:['No, it’s all mine','Yes, some of it'],more:'Whose things? A partner, child, roommate…'}]},
 {t:'Your goals',s:'Goals',d:'Picture the finished space.',qs:[
@@ -103,7 +104,7 @@ const S=[
  {k:'photos',l:'Are before and after photos OK?',type:'one',opts:['Yes, and you can share them','Yes, just for us','No photos, please']},
  {k:'needs',l:'Any health, mobility, pet or access needs I should plan around?',type:'long'}]}
 ];
-const COL=['var(--or)','var(--ye)','var(--li)'],HEX=['#ff8a1f','#ffcf3a','#a6d83a'],SOFT=['#ffe0b8','#fff1b8','#e1f4ae'];
+const COL=['#2f7d1e','#a6d83a','#ff8a1f'],HEX=['#ff8a1f','#ffcf3a','#a6d83a'],SOFT=['#ffe0b8','#fff1b8','#e1f4ae'];
 const KEY='tidy-intake-v1';
 let ans={};try{ans=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){ans={}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ans))}catch(e){}};
@@ -115,16 +116,16 @@ const app=document.getElementById('app');
 let step=-1;
 
 function art(){
- const W='#fffdf7',T='var(--tile)',D='#1f1d10';
+ const G='#2f7d1e',L='#a6d83a',O='#ff8a1f',Wt='#ffffff',Y='#fff3a6',D='#1c1a0e';
  const t=[
-  [0,0,170,130,HEX[0],`<path d="M74 38a11 11 0 1 1 11 11v8l50 30H35l50-30" fill="none" stroke="${W}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`],
-  [186,0,174,60,HEX[1],[40,87,134].map(x=>`<circle cx="${x}" cy="30" r="16" fill="${W}" opacity=".9"/><circle cx="${x}" cy="30" r="7" fill="${HEX[0]}" opacity=".75"/>`).join('')],
-  [186,76,82,54,HEX[2],`<path d="M27 28l9 9 19-19" fill="none" stroke="${D}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`],
-  [278,76,82,54,T,`<rect x="16" y="15" width="50" height="24" rx="8" fill="${HEX[1]}"/><circle cx="27" cy="27" r="4" fill="${W}"/>`],
-  [0,146,82,154,HEX[1],[34,60,86,112].map((y,i)=>`<rect x="14" y="${y}" width="54" height="20" rx="7" fill="${i%2?SOFT[0]:W}"/>`).join('')],
-  [98,146,170,70,HEX[2],[30,52,74,96].map((x,i)=>`<rect x="${x}" y="13" width="16" height="44" rx="5" fill="${i%2?SOFT[1]:W}"/>`).join('')+`<rect x="118" y="13" width="16" height="44" rx="5" fill="${W}" opacity=".6" transform="rotate(14 126 57)"/>`],
-  [98,232,170,68,T,HEX.map((c,i)=>`<circle cx="${38+i*30}" cy="34" r="10" fill="${c}"/>`).join('')+`<rect x="118" y="28" width="30" height="12" rx="6" fill="var(--field)"/>`],
-  [284,146,76,154,HEX[0],`<path d="M38 100V58" stroke="${W}" stroke-width="4" stroke-linecap="round"/><ellipse cx="28" cy="70" rx="10" ry="22" fill="${HEX[2]}" transform="rotate(-28 28 70)"/><ellipse cx="48" cy="64" rx="10" ry="22" fill="#d4f07a" transform="rotate(28 48 64)"/><rect x="18" y="98" width="40" height="36" rx="9" fill="${W}"/>`]
+  [0,0,170,130,G,`<path d="M74 38a11 11 0 1 1 11 11v8l50 30H35l50-30" fill="none" stroke="${Wt}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`],
+  [186,0,174,60,Wt,[40,87,134].map((x,i)=>`<circle cx="${x}" cy="30" r="16" fill="${i===1?L:'#d9efa6'}"/><circle cx="${x}" cy="30" r="7" fill="${i===1?G:L}"/>`).join('')],
+  [186,76,82,54,L,`<path d="M27 28l9 9 19-19" fill="none" stroke="${D}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`],
+  [278,76,82,54,O,`<rect x="16" y="15" width="50" height="24" rx="8" fill="${Wt}"/><circle cx="27" cy="27" r="4" fill="${O}"/>`],
+  [0,146,82,154,L,[34,60,86,112].map((y,i)=>`<rect x="14" y="${y}" width="54" height="20" rx="7" fill="${i%2?Y:Wt}"/>`).join('')],
+  [98,146,170,70,G,[30,52,74,96].map((x,i)=>`<rect x="${x}" y="13" width="16" height="44" rx="5" fill="${i%2?L:Wt}"/>`).join('')+`<rect x="118" y="13" width="16" height="44" rx="5" fill="${Y}" transform="rotate(14 126 57)"/>`],
+  [98,232,170,68,Wt,[G,L,O].map((c,i)=>`<circle cx="${38+i*30}" cy="34" r="10" fill="${c}"/>`).join('')+`<rect x="118" y="28" width="30" height="12" rx="6" fill="#f1ecd2"/>`],
+  [284,146,76,154,L,`<path d="M38 100V58" stroke="${G}" stroke-width="4" stroke-linecap="round"/><ellipse cx="28" cy="70" rx="10" ry="22" fill="${G}" transform="rotate(-28 28 70)"/><ellipse cx="48" cy="64" rx="10" ry="22" fill="#4c9a2a" transform="rotate(28 48 64)"/><rect x="18" y="98" width="40" height="36" rx="9" fill="${Wt}"/>`]
  ];
  return `<svg viewBox="0 0 360 300" role="img" aria-label="A neat grid of bright tiles holding a hanger, jars, folded towels, books and a plant">${t.map((a,i)=>`<g transform="translate(${a[0]} ${a[1]})"><g class="tl" style="--i:${i}"><rect width="${a[2]}" height="${a[3]}" rx="22" fill="${a[4]}"/>${a[5]}</g></g>`).join('')}</svg>`}
 
@@ -139,13 +140,14 @@ function welcome(){
 
 function field(q,i){
  const v=ans[q.k];let h=`<fieldset class="q" style="--c:${COL[i%3]}"><legend>${esc(q.l)}${q.req?'&nbsp;<span class="req" aria-label="required">*</span>':''}</legend>`;
+ const how={multi:'Pick all that apply',one:'Pick one',scale:'Pick one number'}[q.type];if(how)h+=`<p class="how">${how}</p>`;
  if(q.hint)h+=`<p class="hint">${q.hint}</p>`;
  if(q.type==='text')h+=`<input type="text" id="f-${q.k}" data-k="${q.k}" value="${esc(v)}"${q.k==='name'?' autocomplete="name"':''}>`;
  if(q.type==='long')h+=`<textarea rows="3" id="f-${q.k}" data-k="${q.k}">${esc(v)}</textarea>`;
  if(q.type==='multi'||q.type==='one'){const t=q.type==='multi'?'checkbox':'radio';
   h+='<div class="chips">'+q.opts.map(o=>{const on=t==='checkbox'?Array.isArray(v)&&v.includes(o):v===o;
    return `<label class="chip"><input type="${t}" name="${q.k}" data-k="${q.k}" value="${esc(o)}"${on?' checked':''}><span>${esc(o)}</span></label>`}).join('')+'</div>'}
- if(q.type==='scale'){h+='<div class="scale">'+[1,2,3,4,5].map(n=>`<label class="chip" style="--c:${['var(--li)','#c8e04a','var(--ye)','#ffad2e','var(--or)'][n-1]}"><input type="radio" name="${q.k}" data-k="${q.k}" value="${n}"${Number(v)===n?' checked':''} aria-label="${n} of 5"><span>${n}</span></label>`).join('')+`</div><div class="ends"><span>${esc(q.lo)}</span><span>${esc(q.hi)}</span></div>`}
+ if(q.type==='scale'){h+='<div class="scale">'+[1,2,3,4,5].map(n=>`<label class="chip" style="--c:${['#a6d83a','#c3e05a','#ffffff','#ffc06b','#ff8a1f'][n-1]}"><input type="radio" name="${q.k}" data-k="${q.k}" value="${n}"${Number(v)===n?' checked':''} aria-label="${n} of 5"><span>${n}</span></label>`).join('')+`</div><div class="ends"><span>${esc(q.lo)}</span><span>${esc(q.hi)}</span></div>`}
  if(q.other)h+=`<input type="text" class="sub" data-k="${q.k}_other" placeholder="Something else? Type it here" aria-label="Something else" value="${esc(ans[q.k+'_other'])}">`;
  if(q.more)h+=`<textarea rows="2" class="sub" data-k="${q.k}_more" data-more="${q.k}" placeholder="${esc(q.more)}" aria-label="${esc(q.more)}"${v&&v!==q.opts[0]?'':' hidden'}>${esc(ans[q.k+'_more'])}</textarea>`;
  return h+'</fieldset>'}
